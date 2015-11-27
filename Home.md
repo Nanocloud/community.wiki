@@ -28,6 +28,8 @@ In the following, the complete process, including checks and the first applicati
 
 To install Nanocloud Community, a Linux host is needed. Currently, it is recommended to use Debian 8 (Jessie) on this host.
 
+Commands typed in the Linux host console must be launched as **root**.
+
 Although Nanocloud Community may be installed in a virtual machine - nested mode is then mandatory, to launch the 2 VMs in a VM -, it is highly advised to prefer a bare-metal system to have a nice user experience. Indeed, using an application in a browser, with Nanocloud Community running in a VM, may lead to a slow response in a browser and does not show the true potential of the platform.
 
 *If you really want to try Nanocloud Community in a VM, please note that it will not work in Virtualbox, since nested virtualization is not supported in this software. However, it should work in Parallels (Mac), in VMware (ESXi, Workstation) and in QEMU-KVM (Linux).*
