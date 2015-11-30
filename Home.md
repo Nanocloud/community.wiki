@@ -76,45 +76,51 @@ Indeed, to deploy Nanocloud Community, juste type the following (with root right
 The following messages should then appear in your console:
 
 ```
-    # wget "http://community.nanocloud.com/nanocloud.sh" -O - | sh
-    --2015-10-20 19:31:05--  http://community.nanocloud.com/nanocloud.sh
-    Resolving community.nanocloud.com (community.nanocloud.com)... 178.33.226.140
-    Connecting to community.nanocloud.com (community.nanocloud.com)|178.33.226.140|:80... connected.
-    HTTP request sent, awaiting response... 301 Moved Permanently
-    Location: https://community.nanocloud.com/nanocloud.sh [following]
-    --2015-10-20 19:31:10--  https://community.nanocloud.com/nanocloud.sh
-    Connecting to community.nanocloud.com (community.nanocloud.com)|178.33.226.140|:443... connected.
-    HTTP request sent, awaiting response... 200 OK
-    Length: 450 [application/octet-stream]
-    Saving to: ‘STDOUT’
-    -                                 100%[============================================================>]     450  --.-KB/s   in 0s
-    2015-10-20 19:31:10 (5.50 MB/s) - written to stdout [450/450]
-    --2015-10-20 19:31:10--  https://community.nanocloud.com/nanocloud
-    Resolving community.nanocloud.com (community.nanocloud.com)... 178.33.226.140
-    Connecting to community.nanocloud.com (community.nanocloud.com)|178.33.226.140|:443... connected.
-    HTTP request sent, awaiting response... 200 OK
-    Length: 306568952 (292M) [application/octet-stream]
-    Saving to: ‘STDOUT’
-    -                                 100%[============================================================>] 292.37M  30.0MB/s   in 11s
-    2015-10-20 19:31:22 (26.1 MB/s) - written to stdout [306568952/306568952]
-    2015/10/20 19:31:22 Checking prerequisite…
-    2015/10/20 19:31:22   prerequisite OK
-    2015/10/20 19:31:22 Installation will proceed…
-    2015/10/20 19:31:22     To uninstall Nanocloud community, run the followind command:
-    2015/10/20 19:31:22     curl https://community.nanocloud.com/nanocloud_uninstall.sh | sh
-    2015/10/20 19:31:22 Unpacking files…
-    2015/10/20 19:31:29   unpacking OK
-    2015/10/20 19:31:29 Starting API…
-    2015/10/20 19:31:30   NOTES: To automatically launch the API, run the following command as root:
-    2015/10/20 19:31:30   # update-rc.d "iaasAPI" defaults
-    2015/10/20 19:31:30   API OK
-    2015/10/20 19:31:30 Booting first VM…
-    2015/10/20 19:31:30   boot first VM OK
-    2015/10/20 19:31:48 Setup complete
-    2015/10/20 19:31:48 You can now manage your platform at this URL : https://10.211.207.90:8490
-    2015/10/20 19:31:48 Default admin credential:
-    2015/10/20 19:31:48     Email: admin@nanocloud.com
-    2015/10/20 19:31:48     Password: admin
+# wget "http://community.nanocloud.com/nanocloud.sh" -O - | sh
+--2015-11-30 12:09:10--  http://community.nanocloud.com/nanocloud.sh
+Resolving community.nanocloud.com (community.nanocloud.com)... 178.33.226.140
+Connecting to community.nanocloud.com (community.nanocloud.com)|178.33.226.140|:80... connected.
+HTTP request sent, awaiting response... 301 Moved Permanently
+Location: https://community.nanocloud.com/nanocloud.sh [following]
+--2015-11-30 12:09:15--  https://community.nanocloud.com/nanocloud.sh
+Connecting to community.nanocloud.com (community.nanocloud.com)|178.33.226.140|:443... connected.
+HTTP request sent, awaiting response... 200 OK
+Length: 3650 (3.6K) [application/octet-stream]
+Saving to: ‘STDOUT’
+
+-                              100%[====================================================>]   3.56K  --.-KB/s   in 0s     
+
+2015-11-30 12:09:15 (111 MB/s) - written to stdout [3650/3650]
+
+2015/11/30 12:09:15 Activating *ip_forward*
+2015/11/30 12:09:15 Downloading Nanocloud binaries
+2015/11/30 12:09:29 Checking prerequisite…
+2015/11/30 12:09:29   prerequisite OK
+2015/11/30 12:09:29 Installation will proceed…
+    To uninstall Nanocloud community, run the followind command:
+    wget https://community.nanocloud.com/nanocloud_uninstall.sh -q -O - | sh
+2015/11/30 12:09:29 Unpacking files…
+2015/11/30 12:09:30   unpacking OK
+2015/11/30 12:09:30 Starting API…
+2015/11/30 12:09:30   NOTES: To automatically launch the API, run the following command as root:
+2015/11/30 12:09:30   # update-rc.d "iaasAPI" defaults
+2015/11/30 12:09:30   API OK
+2015/11/30 12:09:30 Downloading Coreos…
+2015/11/30 12:11:40 Coreos download finished
+2015/11/30 12:11:40 Starting first VM…
+2015/11/30 12:11:40 Testing connectivity…
+nohup: redirecting stderr to stdout
+2015/11/30 12:11:50 Setup complete
+2015/11/30 12:11:50 You can now manage your platform on : https://localhost:8443
+2015/11/30 12:11:50 Default admin credential:
+2015/11/30 12:11:50 	Email: admin@nanocloud.com
+2015/11/30 12:11:50 	Password: admin
+2015/11/30 12:11:50 This URL will only be accessible from this host.
+
+2015/11/30 12:11:50 Use the following commands as root to start, stop or get status information
+2015/11/30 12:11:50     # /var/lib/nanocloud/scripts/start.sh
+2015/11/30 12:11:50     # /var/lib/nanocloud/scripts/stop.sh
+2015/11/30 12:11:50     # /var/lib/nanocloud/scripts/status.sh
 ```
 
 In our case, we have used a system with an IP equal to 10.211.207.90.
