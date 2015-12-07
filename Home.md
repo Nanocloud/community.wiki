@@ -32,7 +32,7 @@ Commands typed in the Linux host console must be launched as **root**.
 
 Although Nanocloud Community may be installed in a virtual machine - nested mode is then mandatory, to launch the 2 VMs in a VM -, it is highly advised to prefer a bare-metal system to have a nice user experience. Indeed, using an application in a browser, with Nanocloud Community running in a VM, may lead to a slow response in a browser and does not show the true potential of the platform.
 
-*If you really want to try Nanocloud Community in a VM, please note that it will not work in Virtualbox, since nested virtualization is not supported in this software. However, it should work in Parallels (Mac), in VMware (ESXi, Workstation) and in QEMU-KVM (Linux).*
+*If you really want to try Nanocloud Community in a VM, please note that it will not work in Virtualbox, since nested virtualization is not supported in this software. However, it should work in VMware (ESXi, Workstation) and in QEMU-KVM (Linux).*
 
 On the other hand, a good way to test Nanocloud Community is to use a bootable USB key with Linux installed on it (and enough space disk, as explained hereafter).
 
@@ -44,7 +44,7 @@ Before installing it-self, Nanocloud Community will check that hardware accelera
 
 ***RAM***
 
-A minimum of **2GB** in RAM is needed to install the platform, but 4GB and more is recommended. Please note that Nanocloud Community will stop its installation if there is less than 2GB in RAM.
+A minimum of **4GB** in RAM is needed to install the platform, but more is recommended. Please note that Nanocloud Community will stop its installation if there is less than 4GB in RAM.
 
 ***Disk space***
 
