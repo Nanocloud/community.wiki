@@ -127,7 +127,7 @@ nohup: redirecting stderr to stdout
 
 In our case, we have used a system with an IP equal to 10.211.207.90.
 
-As described in the previous messages, Nanocloud Community is now available at [https://10.211.207.90:8490,](https://10.211.207.90:8490,/) with credendials *admin@nanocloud.com / admin*. Please note that you will have to accept to navigate in *insecure* mode, since the used SSL certificates are self-signed and we use an IP and not a domain name (you can adapt this point for your needs).
+As described in the previous messages, Nanocloud Community is now available at [https://10.211.207.90:8490,](https://10.211.207.90:8490,/) with credendials *admin@nanocloud.com / admin*. Please note that you will have to accept to navigate in *insecure* mode, since the used SSL certificates are self-signed and we use an IP and not a domain name (you can adjust this point to your needs).
 
 You should then have a web interface that looks like the following screenshot (with your IP):
 
