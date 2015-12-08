@@ -71,91 +71,130 @@ As described in Nanocloud Software [Github repository](https://github.com/Nanoc
 
 Indeed, to deploy Nanocloud Community, juste type the following (with root rights) in a terminal:
 
-    wget "http://community.nanocloud.com/nanocloud.sh" -O - | sh
+    curl --progress-bar "http://community.nanocloud.com/nanocloud.sh" | sh
 
 The following messages should then appear in your console:
 
 ```
-# wget "http://community.nanocloud.com/nanocloud.sh" -O - | sh
---2015-11-30 12:09:10--  http://community.nanocloud.com/nanocloud.sh
-Resolving community.nanocloud.com (community.nanocloud.com)... 178.33.226.140
-Connecting to community.nanocloud.com (community.nanocloud.com)|178.33.226.140|:80... connected.
-HTTP request sent, awaiting response... 301 Moved Permanently
-Location: https://community.nanocloud.com/nanocloud.sh [following]
---2015-11-30 12:09:15--  https://community.nanocloud.com/nanocloud.sh
-Connecting to community.nanocloud.com (community.nanocloud.com)|178.33.226.140|:443... connected.
-HTTP request sent, awaiting response... 200 OK
-Length: 3650 (3.6K) [application/octet-stream]
-Saving to: ‘STDOUT’
-
--                              100%[====================================================>]   3.56K  --.-KB/s   in 0s     
-
-2015-11-30 12:09:15 (111 MB/s) - written to stdout [3650/3650]
-
-2015/11/30 12:09:15 Activating *ip_forward*
-2015/11/30 12:09:15 Downloading Nanocloud binaries
-2015/11/30 12:09:29 Checking prerequisite…
-2015/11/30 12:09:29   prerequisite OK
-2015/11/30 12:09:29 Installation will proceed…
+######################################################################## 100.0%
+2015/12/08 12:39:38 Activating *ip_forward*
+2015/12/08 12:39:38 Downloading Nanocloud binaries
+######################################################################## 100.0%
+2015/12/08 12:39:42 Checking prerequisite…
+2015/12/08 12:39:42   prerequisite OK
+2015/12/08 12:39:42 Installation will proceed…
     To uninstall Nanocloud community, run the followind command:
     wget https://community.nanocloud.com/nanocloud_uninstall.sh -q -O - | sh
-2015/11/30 12:09:29 Unpacking files…
-2015/11/30 12:09:30   unpacking OK
-2015/11/30 12:09:30 Starting API…
-2015/11/30 12:09:30   NOTES: To automatically launch the API, run the following command as root:
-2015/11/30 12:09:30   # update-rc.d "iaasAPI" defaults
-2015/11/30 12:09:30   API OK
-2015/11/30 12:09:30 Downloading Coreos…
-2015/11/30 12:11:40 Coreos download finished
-2015/11/30 12:11:40 Starting first VM…
-2015/11/30 12:11:40 Testing connectivity…
-nohup: redirecting stderr to stdout
-2015/11/30 12:11:50 Setup complete
-2015/11/30 12:11:50 You can now manage your platform on : https://localhost:8443
-2015/11/30 12:11:50 Default admin credential:
-2015/11/30 12:11:50 	Email: admin@nanocloud.com
-2015/11/30 12:11:50 	Password: admin
-2015/11/30 12:11:50 This URL will only be accessible from this host.
-
-2015/11/30 12:11:50 Use the following commands as root to start, stop or get status information
-2015/11/30 12:11:50     # /var/lib/nanocloud/scripts/start.sh
-2015/11/30 12:11:50     # /var/lib/nanocloud/scripts/stop.sh
-2015/11/30 12:11:50     # /var/lib/nanocloud/scripts/status.sh
+2015/12/08 12:39:42 Unpacking files…
+2015/12/08 12:39:43   unpacking OK
+2015/12/08 12:39:43 Starting API…
+2015/12/08 12:39:43   NOTES: To automatically launch the API, run the following command as root:
+2015/12/08 12:39:43   # update-rc.d "iaasAPI" defaults
+2015/12/08 12:39:43   API OK
+2015/12/08 12:39:43 Downloading Coreos…
+##########                                                                14.0%
 ```
 
-In our case, we have used a system with an IP equal to 10.211.207.90.
+At the end of the download, the complete message looks like this:
+```
+######################################################################## 100.0%
+2015/12/08 12:39:38 Activating *ip_forward*
+2015/12/08 12:39:38 Downloading Nanocloud binaries
+######################################################################## 100.0%
+2015/12/08 12:39:42 Checking prerequisite…
+2015/12/08 12:39:42   prerequisite OK
+2015/12/08 12:39:42 Installation will proceed…
+    To uninstall Nanocloud community, run the followind command:
+    wget https://community.nanocloud.com/nanocloud_uninstall.sh -q -O - | sh
+2015/12/08 12:39:42 Unpacking files…
+2015/12/08 12:39:43   unpacking OK
+2015/12/08 12:39:43 Starting API…
+2015/12/08 12:39:43   NOTES: To automatically launch the API, run the following command as root:
+2015/12/08 12:39:43   # update-rc.d "iaasAPI" defaults
+2015/12/08 12:39:43   API OK
+2015/12/08 12:39:43 Downloading Coreos…
+######################################################################## 100.0%
+2015/12/08 12:42:10 Coreos download finished
+2015/12/08 12:42:10 Starting first VM…
+2015/12/08 12:42:10 Testing connectivity…
+nohup: redirecting stderr to stdout
+2015/12/08 12:42:20 Setup complete
+2015/12/08 12:42:20 You can now manage your platform on : https://localhost:8443
+2015/12/08 12:42:20 Default admin credential:
+2015/12/08 12:42:20 	Email: admin@nanocloud.com
+2015/12/08 12:42:20 	Password: admin
+2015/12/08 12:42:20 This URL will only be accessible from this host.
 
-As described in the previous messages, Nanocloud Community is now available at [https://10.211.207.90:8490,](https://10.211.207.90:8490,/) with credendials *admin@nanocloud.com / admin*. Please note that you will have to accept to navigate in *insecure* mode, since the used SSL certificates are self-signed and we use an IP and not a domain name (you can adapt this point for your needs).
+2015/12/08 12:42:20 Use the following commands as root to start, stop or get status information
+2015/12/08 12:42:20     # /var/lib/nanocloud/scripts/start.sh
+2015/12/08 12:42:20     # /var/lib/nanocloud/scripts/stop.sh
+2015/12/08 12:42:20     # /var/lib/nanocloud/scripts/status.sh
+```
 
-You should then have a web interface that looks like the following screenshot (with your IP):
+As described in the previous messages, Nanocloud Community is now available at [https://localhost:8443,](https://localhost:8443,/) with credendials *admin@nanocloud.com / admin*. Please note that you will have to accept to navigate in *insecure* mode, since the used SSL certificates are self-signed and we use an IP and not a domain name (you can adapt this point for your needs).
 
-![](wiki/img/ncomm1.png)
+You should then have a web interface that looks like the following screenshot:
+
+![](/img/ncommunity01.png)
+
+and you can login with  **admin@nanocloud.com / admin** credentials:
+
+![](/img/ncommunity02.png)
 
 
-After login with *admin@nanocloud.com / admin* credentials, the following screen appears:
 
-![](wiki/img/ncomm2_nostats.png)
+After login, the following screen appears:
+
+![](/img/ncommunity03a.png)
+
+in which you have to click on the windows icon to download and install an evaluation windows server VM.
+
+![](/img/ncommunity03b.png)
+
+Since this VM is based on Windows Server 2012R2, from Microsoft, you are then invited to read and sign the Microsoft EULA. You are reminded that you are using an evaluation licence of a Microsoft operating system, for a limited period of time. Feel free to contact [Nanocloud Software](https://www.nanocloud.com/) if you need to use a commercial version of Microsoft Windows Server 2012R2.
+
+![](/img/ncommunity04.png)
+
+
+Please note that the download of this VM may take time, depending on your Internet connection bandwidth.
+
+![](/img/ncommunity05.png)
+
+When the VM is downloaded, it appears to be ready for its first boot:
+
+![](/img/ncommunity06.png)
+
+
+By clicking on the windows icon, the Windows VM is automatically launched:
+![](/img/ncommunity07.png)
+
+![](/img/ncommunity08.png)
+
 
 You are now ready for the next steps through the web interface.
 
 
 ### Launch of the platform through its web interface
 
-You are now able to download the Apps VM, by clicking on the Windows icon as proposed in the web interface:
+The first step before publishing any application is to download the executable needed to install it. You can just drag&drop it in the "upload to VM" area.
 
-![](wiki/img/ncomm2_nostats_click.png)
+![](/img/ncommunity09.png)
+
+As an example, we can choose the [Libre Office](https://www.libreoffice.org/download/libreoffice-fresh/?type=win-x86_64&version=5.0&lang=fr) installer for Windows 64bit . Once the file is downloaded and dragged and dropped in the Nanocloud web interface, it is automatically uploaded to the Windows VM.
+
+![](/img/ncommunity10.png)
 
  
 
-You are then invited to read and sign the Microsoft EULA. You are reminded that you are using an evaluation licence of a Microsoft operating system, for a limited period of time. Once again, feel free to contact [Nanocloud Software](https://www.nanocloud.com/) if you need to use a commercial version of Microsoft Windows Server 2012R2.
 
-![](wiki/img/ncomm3_eula_nostats.png)
+
+![](/img/ncomm3_eula_nostats.png)
 
  
 
 Once you have signed the EULA, your download starts.
 
-![](wiki/img/ncomm4_dl_nostats.png)
+![](/img/ncomm4_dl_nostats.png)
 
 Please note that the download phase may be long, depending on your bandwidth. Indeed, the Apps VM is about 4.5GB.
 
@@ -165,8 +204,6 @@ Please note that the download phase may be long, depending on your bandwidth. In
 Nanocloud Community can be deployed on several platforms, such as
 
 * Openstack
-* Azure
-* AWS
 * Baremetal
 * Development platforms
 
