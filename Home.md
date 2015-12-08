@@ -10,29 +10,31 @@ Nanocloud Community is a comprehensive platform to turn any application into a c
 Sources are freely available on [Github](https://github.com/Nanocloud) to build this version called [Nanocloud Community](https://github.com/Nanocloud/community).
 However, we propose in this article to describe the fastest way to try Nanocloud Community with an automated installation.
 
-Nanocloud Community architecture consists of 2 virtual machines. One is linux based; we call it the *Haptic* VM. The latter is a Windows Server 2012R2 VM and is called the *Apps* VM.
+Nanocloud Community architecture consists of 2 virtual machines. One is linux based; we call it the *API* VM. The latter is a Windows Server 2012R2 VM and is called the *Apps* VM.
 
 The script used for this installation applies the following steps
 
 -   check that the environment is compatible (Linux OS, RAM,
     virtualization capabilities)
--   download the *Haptic* VM in charge of the web interface
--   launch the *Haptic* VM
+-   download the *API* VM in charge of the web interface
+-   launch the *API* VM
 -   check that services are running
 
-When the *Haptic* VM is launched, a web interface is available. It is then possible, through this interface, to download the *Apps* VM (Windows Server 2012R2 in evaluation mode) and to boot it. This Windows VM is the host of all the applications you wish to make available in a browser.
+When the *API* VM is launched, a web interface is available. It is then possible, through this interface, to download the *Apps* VM (Windows Server 2012R2 in evaluation mode) and to boot it. This Windows VM is the host of all the applications you wish to make available in a browser.
 
 In the following, the complete process, including checks and the first application deployment, is detailed.
 
 ### Prerequisites
 
-To install Nanocloud Community, a Linux host is needed. Currently, it is recommended to use Debian 8 (Jessie) on this host.
+To install **Nanocloud Community**, a Linux host is needed. Currently, it is recommended to use Debian 8 (Jessie) on this host.
 
 Commands typed in the Linux host console must be launched as **root**.
 
 Although Nanocloud Community may be installed in a virtual machine - nested mode is then mandatory, to launch the 2 VMs in a VM -, it is highly advised to prefer a bare-metal system to have a nice user experience. Indeed, using an application in a browser, with Nanocloud Community running in a VM, may lead to a slow response in a browser and does not show the true potential of the platform.
 
-*If you really want to try Nanocloud Community in a VM, please note that it will not work in Virtualbox, since nested virtualization is not supported in this software. However, it should work in VMware (ESXi, Workstation) and in QEMU-KVM (Linux).*
+> If you really want to try Nanocloud Community in a VM, please note that it will not work in Virtualbox, since
+> nested virtualization is not supported in this software. However, it should work in VMware (ESXi, Workstation) and
+> in QEMU-KVM (Linux).
 
 On the other hand, a good way to test Nanocloud Community is to use a bootable USB key with Linux installed on it (and enough space disk, as explained hereafter).
 
@@ -69,7 +71,7 @@ When all of these requirements are satisfied, you can safely start the installat
 
 As described in Nanocloud Software [Github repository](https://github.com/Nanocloud/community), a one line command is sufficient to proceed the complete installation.
 
-Indeed, to deploy Nanocloud Community, juste type the following (with root rights) in a terminal:
+Indeed, to deploy Nanocloud Community, just type the following (with root rights) in a terminal:
 
     wget "http://community.nanocloud.com/nanocloud.sh" -O - | sh
 
@@ -157,7 +159,7 @@ Once you have signed the EULA, your download starts.
 
 ![](wiki/img/ncomm4_dl_nostats.png)
 
-Please note that the download phase may be long, depending on your bandwidth. Indeed, the Apps VM is about 4.5GB.
+Please note that the download phase may be long, depending on your bandwidth. Indeed, the Apps VM is about 5.5GB.
 
 
 ## Compatibility
