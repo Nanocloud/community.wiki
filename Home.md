@@ -194,11 +194,11 @@ As an example, we can choose the [Libre Office](https://www.libreoffice.org/down
 
 ![](wiki/img/ncommunity10.png)
 
- 
+ Then, click on this installer and follow the steps to have Libre Office installed.
 
 ![](wiki/img/ncommunity11cor.png)
 
-Then, click on this installer and follow the steps to have Libre Office installed.
+You can then follow the steps to install the software.
 
 ![](wiki/img/ncommunity12.png)
 
