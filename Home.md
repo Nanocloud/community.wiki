@@ -142,11 +142,11 @@ Please note that you will have to accept to navigate in *insecure* mode, since t
 
 You should then have a web interface that looks like the following screenshot:
 
-![](/img/ncommunity01.png)
+![](wiki/img/ncommunity01.png)
 
 and you can login with  **admin@nanocloud.com / admin** credentials:
 
-![](/img/ncommunity02.png)
+![](wiki/img/ncommunity02.png)
 
 
 
@@ -154,30 +154,30 @@ After login, the following screen appears. It shows a service called *Haptic* wh
 
 The other service is theVM  windows VM that will host your applications. As
 
-![](/img/ncommunity03a.png)
+![](wiki/img/ncommunity03a.png)
 
 in which you have to click on the windows icon to download and install an evaluation windows server VM.
 
-![](/img/ncommunity03b.png)
+![](wiki/img/ncommunity03b.png)
 
 Since this VM is based on Windows Server 2012R2, from Microsoft, you are then invited to read and sign the Microsoft EULA. You are reminded that you are using an evaluation licence of a Microsoft operating system, for a limited period of time. Feel free to contact [Nanocloud Software](https://www.nanocloud.com/) if you need to use a commercial version of Microsoft Windows Server 2012R2.
 
-![](/img/ncommunity04.png)
+![](wiki/img/ncommunity04.png)
 
 
 Please note that the download of this VM may take time, depending on your Internet connection bandwidth.
 
-![](/img/ncommunity05.png)
+![](wiki/img/ncommunity05.png)
 
 When the VM is downloaded, it appears to be ready for its first boot:
 
-![](/img/ncommunity06.png)
+![](wiki/img/ncommunity06.png)
 
 
 By clicking on the windows icon, the Windows VM is automatically launched:
-![](/img/ncommunity07.png)
+![](wiki/img/ncommunity07.png)
 
-![](/img/ncommunity08.png)
+![](wiki/img/ncommunity08.png)
 
 
 You are now ready to publish an application through the web interface.
@@ -189,24 +189,24 @@ You are now ready to publish an application through the web interface.
 
 The first step before publishing any application is to download the executable needed to install it. You can just drag&drop it in the "upload to VM" area.
 
-![](/img/ncommunity09.png)
+![](wiki/img/ncommunity09.png)
 
 As an example, we can choose the [Libre Office](https://www.libreoffice.org/download/libreoffice-fresh/?type=win-x86_64&version=5.0&lang=fr) installer for Windows 64bit. Once the file is locally downloaded on your host and dragged and dropped in the Nanocloud web interface, it is automatically uploaded to the Windows VM.
 
-![](/img/ncommunity10.png)
+![](wiki/img/ncommunity10.png)
 
  
 
-![](/img/ncommunity11cor.png)
+![](wiki/img/ncommunity11cor.png)
 
 Then, click on this installer and follow the steps to have Libre Office installed.
 
-![](/img/ncommunity12.png)
+![](wiki/img/ncommunity12.png)
 
-![](/img/ncommunity13.png)
+![](wiki/img/ncommunity13.png)
 
 Libre Office is then installed, with a link on the desktop. This link will be used later to publish the application.
-![](/img/ncommunity14cor.png)
+![](wiki/img/ncommunity14cor.png)
 
 At this step, you can close the desktop tab to return in the Nanocloud Community admin portal.
 
@@ -214,33 +214,33 @@ Please note that the download phase may be long, depending on your bandwidth. In
 
 #### Publication through the browser
 Back in the web portal, go in the Applications menu and click on "Publish".
-![](/img/ncommunity09cor.png)
+![](wiki/img/ncommunity09cor.png)
 
 A new tab opens in your browser to let you choose the application to publish. In the File Explorer, you can navigate in *Desktop* folder to choose the Libre Office executable.
 
-![](/img/publish01.png)
+![](wiki/img/publish01.png)
 
 Once you've clicked on this icon, the publication starts automatically as displayed in the following screenshots.
-![](/img/publish02.png)
+![](wiki/img/publish02.png)
 
-![](/img/publish03.png)
+![](wiki/img/publish03.png)
 
 Once you application has been published, the screen becomes black. You can then close the *hapticPowershell* tab in order to create users.
 
 ### User creation
 In the Users tab, click on the blue icon to create a new user.
 
-![](/img/ncomm_user00a.png)
+![](wiki/img/ncomm_user00a.png)
 
 A new window popups in which you can enter *First Name*, *Last Name*, *Email* (which will be the login ID) and *Password" (twice).
 
-![](/img/ncomm_user00b.png)
+![](wiki/img/ncomm_user00b.png)
 
-![](/img/ncomm_user00c.png)
+![](wiki/img/ncomm_user00c.png)
 
 The new user appears then in the list, just after the *admin*.
 
-![](/img/ncomm_user02.png)
+![](wiki/img/ncomm_user02.png)
 
 Sign out to leave the admin portal. and login as the new created user.
 
@@ -248,25 +248,25 @@ Sign out to leave the admin portal. and login as the new created user.
 
 The previously created user can use the URL [https://localhost:8443](https://localhost:8443) to login in order to launch a published application.
 
-![](/img/ncomm_user04.png)
+![](wiki/img/ncomm_user04.png)
 
 This application will appear in the form of "*application name*_*user email*". Just click on it to launch the application.
 
-![](/img/ncomm_user05.png)
+![](wiki/img/ncomm_user05.png)
 
 A login connection opens then in a new tab of your browser.
-![](/img/ncomm_user06.png)
+![](wiki/img/ncomm_user06.png)
 
 and then your application in the browser
-![](/img/libreoffice01.png)
+![](wiki/img/libreoffice01.png)
 
-![](/img/libreoffice02.png)
+![](wiki/img/libreoffice02.png)
 
 which can be displayed in full screen inside your browser.
-![](/img/libreoffice03.png)
+![](wiki/img/libreoffice03.png)
 
 You can then start to use your first application in your browser.
-![](/img/libreoffice04.png)
+![](wiki/img/libreoffice04.png)
 
 And that's it :)
 
