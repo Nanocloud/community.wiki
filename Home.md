@@ -229,7 +229,7 @@ In the Users tab, click on the blue icon to create a new user.
 
 ![](wiki/img/ncomm_user00a.png)
 
-A new window popups in which you can enter *First Name*, *Last Name*, *Email* (which will be the login ID) and *Password" (twice).
+A new window popups in which you can enter *First Name*, *Last Name*, *Email* (which will be the login ID) and *Password* (twice).
 
 ![](wiki/img/ncomm_user00b.png)
 
