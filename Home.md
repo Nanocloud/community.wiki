@@ -209,8 +209,6 @@ Libre Office is then installed, with a link on the desktop. This link will be us
 
 At this step, you can close the desktop tab to return in the Nanocloud Community admin portal.
 
-Please note that the download phase may be long, depending on your bandwidth. Indeed, the Apps VM is about 4.5GB.
-
 #### Publication through the browser
 Back in the web portal, go in the Applications menu and click on "Publish".
 ![](wiki/img/ncommunity09cor.png)
