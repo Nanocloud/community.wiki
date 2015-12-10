@@ -155,6 +155,8 @@ After login, the following screen appears. It shows a service called *Haptic* wh
 
 The other service is the windows VM that will host your applications. As proposed, you have to click on the Windows icon to download and install this VM.
 
+Please note that the download of this VM may take time, depending on your Internet connection bandwidth.
+
 ![](wiki/img/ncommunity03b.png)
 
 Since this VM is based on Windows Server 2012R2, from Microsoft, you are then invited to read and sign the Microsoft EULA. You are reminded that you are using an evaluation licence of a Microsoft operating system, for a limited period of time. Feel free to contact [Nanocloud Software](https://www.nanocloud.com/) if you need to use a commercial version of Microsoft Windows Server 2012R2.
@@ -162,7 +164,6 @@ Since this VM is based on Windows Server 2012R2, from Microsoft, you are then in
 ![](wiki/img/ncommunity04.png)
 
 
-Please note that the download of this VM may take time, depending on your Internet connection bandwidth.
 
 ![](wiki/img/ncommunity05.png)
 
