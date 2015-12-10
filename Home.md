@@ -151,6 +151,7 @@ and you can login with  **admin@nanocloud.com / admin** credentials:
 
 
 After login, the following screen appears. It shows a service called *Haptic* which is available, i.e. already running.
+![](wiki/img/ncommunity03a.png)
 
 The other service is the windows VM that will host your applications. As proposed, you have to click on the Windows icon to download and install this VM.
 
