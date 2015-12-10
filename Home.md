@@ -133,7 +133,12 @@ nohup: redirecting stderr to stdout
 2015/12/08 12:42:20     # /var/lib/nanocloud/scripts/status.sh
 ```
 
-As described in the previous messages, Nanocloud Community is now available at [https://localhost:8443,](https://localhost:8443,/) with credendials *admin@nanocloud.com / admin*. Please note that you will have to accept to navigate in *insecure* mode, since the used SSL certificates are self-signed and we use an IP and not a domain name (you can adapt this point for your needs).
+At this step, Nanocloud Community is installed.
+
+### Launch of the platform through its web interface
+As described in the previous messages, Nanocloud Community is now available at [https://localhost:8443,](https://localhost:8443,/) with credendials *admin@nanocloud.com / admin*.
+
+Please note that you will have to accept to navigate in *insecure* mode, since the used SSL certificates are self-signed and we use an IP and not a domain name (you can adapt this point for your needs).
 
 You should then have a web interface that looks like the following screenshot:
 
@@ -143,10 +148,11 @@ and you can login with  **admin@nanocloud.com / admin** credentials:
 
 ![](/img/ncommunity02.png)
 
-After login with *admin@nanocloud.com / admin* credentials, the following screen appears:
 
 
-After login, the following screen appears:
+After login, the following screen appears. It shows a service called *Haptic* which is available, i.e. already running.
+
+The other service is theVM  windows VM that will host your applications. As
 
 ![](/img/ncommunity03a.png)
 
@@ -174,42 +180,101 @@ By clicking on the windows icon, the Windows VM is automatically launched:
 ![](/img/ncommunity08.png)
 
 
-You are now ready for the next steps through the web interface.
+You are now ready to publish an application through the web interface.
 
 
-### Launch of the platform through its web interface
+### Publishing an application
+#### Installation in the browser
+
 
 The first step before publishing any application is to download the executable needed to install it. You can just drag&drop it in the "upload to VM" area.
 
 ![](/img/ncommunity09.png)
 
-As an example, we can choose the [Libre Office](https://www.libreoffice.org/download/libreoffice-fresh/?type=win-x86_64&version=5.0&lang=fr) installer for Windows 64bit . Once the file is downloaded and dragged and dropped in the Nanocloud web interface, it is automatically uploaded to the Windows VM.
+As an example, we can choose the [Libre Office](https://www.libreoffice.org/download/libreoffice-fresh/?type=win-x86_64&version=5.0&lang=fr) installer for Windows 64bit. Once the file is locally downloaded on your host and dragged and dropped in the Nanocloud web interface, it is automatically uploaded to the Windows VM.
 
 ![](/img/ncommunity10.png)
 
  
 
-You are then invited to read and sign the Microsoft EULA. You are reminded that you are using an evaluation licence of a Microsoft operating system, for a limited period of time. Once again, feel free to contact [Nanocloud Software](https://www.nanocloud.com/) if you need to use a commercial version of Microsoft Windows Server 2012R2.
+![](/img/ncommunity11cor.png)
 
+Then, click on this installer and follow the steps to have Libre Office installed.
 
-![](/img/ncomm3_eula_nostats.png)
+![](/img/ncommunity12.png)
 
- 
+![](/img/ncommunity13.png)
 
-Once you have signed the EULA, your download starts.
+Libre Office is then installed, with a link on the desktop. This link will be used later to publish the application.
+![](/img/ncommunity14cor.png)
 
-![](/img/ncomm4_dl_nostats.png)
+At this step, you can close the desktop tab to return in the Nanocloud Community admin portal.
 
 Please note that the download phase may be long, depending on your bandwidth. Indeed, the Apps VM is about 4.5GB.
 
+#### Publication through the browser
+Back in the web portal, go in the Applications menu and click on "Publish".
+![](/img/ncommunity09cor.png)
+
+A new tab opens in your browser to let you choose the application to publish. In the File Explorer, you can navigate in *Desktop* folder to choose the Libre Office executable.
+
+![](/img/publish01.png)
+
+Once you've clicked on this icon, the publication starts automatically as displayed in the following screenshots.
+![](/img/publish02.png)
+
+![](/img/publish03.png)
+
+Once you application has been published, the screen becomes black. You can then close the *hapticPowershell* tab in order to create users.
+
+### User creation
+In the Users tab, click on the blue icon to create a new user.
+
+![](/img/ncomm_user00a.png)
+
+A new window popups in which you can enter *First Name*, *Last Name*, *Email* (which will be the login ID) and *Password" (twice).
+
+![](/img/ncomm_user00b.png)
+
+![](/img/ncomm_user00c.png)
+
+The new user appears then in the list, just after the *admin*.
+
+![](/img/ncomm_user02.png)
+
+Sign out to leave the admin portal. and login as the new created user.
+
+### Using an application in the browser
+
+The previously created user can use the URL [https://localhost:8443](https://localhost:8443) to login in order to launch a published application.
+
+![](/img/ncomm_user04.png)
+
+This application will appear in the form of "*application name*_*user email*". Just click on it to launch the application.
+
+![](/img/ncomm_user05.png)
+
+A login connection opens then in a new tab of your browser.
+![](/img/ncomm_user06.png)
+
+and then your application in the browser
+![](/img/libreoffice01.png)
+
+![](/img/libreoffice02.png)
+
+which can be displayed in full screen inside your browser.
+![](/img/libreoffice03.png)
+
+You can then start to use your first application in your browser.
+![](/img/libreoffice04.png)
+
+And that's it :)
 
 ## Compatibility
 
 Nanocloud Community can be deployed on several platforms, such as
 
 * Openstack
-* Azure
-* AWS
 * Baremetal
 * Development platforms
 
