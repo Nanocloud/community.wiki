@@ -71,7 +71,7 @@ When all of these requirements are satisfied, you can safely start the installat
 
 As described in Nanocloud Software [Github repository](https://github.com/Nanocloud/community), a one line command is sufficient to proceed the complete installation.
 
-Indeed, to deploy Nanocloud Community, juste type the following (with root rights) in a terminal:
+Indeed, to deploy Nanocloud Community, just type the following (with root rights) in a terminal:
 
     curl --progress-bar "http://community.nanocloud.com/nanocloud.sh" | sh
 
