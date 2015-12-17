@@ -55,8 +55,9 @@ It is advised to have at least **8GB** of available disk space. Since the Apps v
 ***Network***
 
 To join the VMs with various protocols (http/https, rdp, ssh), IP forwarding must be activated. The latter is achieved with the following command:
-
+```c
     sysctl -w net.ipv4.ip_forward=1
+```
 
 ***Administration rights***
 
@@ -72,12 +73,13 @@ When all of these requirements are satisfied, you can safely start the installat
 As described in Nanocloud Software [Github repository](https://github.com/Nanocloud/community), a one line command is sufficient to proceed the complete installation.
 
 Indeed, to deploy Nanocloud Community, just type the following (with root rights) in a terminal:
-
+```c
     curl --progress-bar "http://community.nanocloud.com/nanocloud.sh" | sh
+```
 
 The following messages should then appear in your console:
 
-```
+```bash
 ######################################################################## 100.0%
 2015/12/08 12:39:38 Activating *ip_forward*
 2015/12/08 12:39:38 Downloading Nanocloud binaries
@@ -98,7 +100,7 @@ The following messages should then appear in your console:
 ```
 
 At the end of the download, the complete message looks like this:
-```
+```bash
 ######################################################################## 100.0%
 2015/12/08 12:39:38 Activating *ip_forward*
 2015/12/08 12:39:38 Downloading Nanocloud binaries
