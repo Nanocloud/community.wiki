@@ -28,7 +28,6 @@ In the following, the complete process, including checks and the first applicati
 
 To install **Nanocloud Community**, a Linux host is needed. Currently, it is recommended to use Debian 8 (Jessie) on this host.
 
-Commands typed in the Linux host console must be launched as **root**.
 
 Although Nanocloud Community may be installed in a virtual machine - nested mode is then mandatory, to launch the 2 VMs in a VM -, it is highly advised to prefer a bare-metal system to have a nice user experience. Indeed, using an application in a browser, with Nanocloud Community running in a VM, may lead to a slow response in a browser and does not show the true potential of the platform.
 
@@ -62,6 +61,9 @@ To join the VMs with various protocols (http/https, rdp, ssh), IP forwarding mus
 ***Administration rights***
 
 Installation requires to have the highest administration rights (*root* or a user with *sudo* rights), in particular for the network automated setup.
+
+>Commands typed in the Linux host console must be launched as **root**.
+
 
 
 When all of these requirements are satisfied, you can safely start the installation.
