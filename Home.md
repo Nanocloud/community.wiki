@@ -4,32 +4,32 @@
 
 Nanocloud Community is a comprehensive platform to turn any application into a cloud solution.
 
+Current version: **0.2**
+
 ## Introduction
 
 [Nanocloud Software](https://www.nanocloud.com/) has developed an open source version of its product which allows any application to become available in a browser.  
 Sources are freely available on [Github](https://github.com/Nanocloud) to build this version called [Nanocloud Community](https://github.com/Nanocloud/community).
 However, we propose in this article to describe the fastest way to try Nanocloud Community with an automated installation.
 
-Nanocloud Community architecture consists of 2 virtual machines. One is linux based; we call it the *API* VM. The latter is a Windows Server 2012R2 VM and is called the *Apps* VM.
+Nanocloud Community architecture consists of [Docker](https://www.docker.com) containers and one virtual machine. The latter is a Windows Server 2012R2 VM and is called the *Apps* VM.
 
 The script used for this installation applies the following steps
 
 -   check that the environment is compatible (Linux OS, RAM,
     virtualization capabilities)
--   download the *API* VM in charge of the web interface
--   launch the *API* VM
--   check that services are running
+-   download containers form Docker hub and launch them
 
-When the *API* VM is launched, a web interface is available. It is then possible, through this interface, to download the *Apps* VM (Windows Server 2012R2 in evaluation mode) and to boot it. This Windows VM is the host of all the applications you wish to make available in a browser.
+When the *API* container is launched, a web interface is available. It is then possible, through this interface, to download the *Apps* VM (Windows Server 2012R2 in evaluation mode) and to boot it. This Windows VM is the host of all the applications you wish to make available in a browser.
 
 In the following, the complete process, including checks and the first application deployment, is detailed.
 
 ### Prerequisites
 
-To install **Nanocloud Community**, a Linux host is needed. Currently, it is recommended to use Debian 8 (Jessie) on this host.
+To install **Nanocloud Community**, a Linux host is needed. Currently, it is recommended to use Debian 8 (Jessie) on this host. However, it should work on any recent Linux compatible with Docker.
 
 
-Although Nanocloud Community may be installed in a virtual machine - nested mode is then mandatory, to launch the 2 VMs in a VM -, it is highly advised to prefer a bare-metal system to have a nice user experience. Indeed, using an application in a browser, with Nanocloud Community running in a VM, may lead to a slow response in a browser and does not show the true potential of the platform.
+Although Nanocloud Community may be installed in a virtual machine - nested mode is then mandatory, to launch the Apps VM in a VM -, it is highly advised to prefer a bare-metal system to have a nice user experience. Indeed, using an application in a browser, with Nanocloud Community running in a VM, may lead to a slow response in a browser and does not show the true potential of the platform.
 
 > If you really want to try Nanocloud Community in a VM, please note that it will not work in Virtualbox, since
 > nested virtualization is not supported in this software. However, it should work in VMware (ESXi, Workstation) and
@@ -39,7 +39,7 @@ On the other hand, a good way to test Nanocloud Community is to use a bootable U
 
 ***Virtualization***
 
-Nanocloud Community VMs are setup to run under [KVM](http://www.linux-kvm.org/) virtualization with [QEMU](http://wiki.qemu.org). Please note that the platform can be ran on other virtualization technologies and any public cloud provider. Contact [Nanocloud Software](https://www.nanocloud.com/) to have more details for other technologies.
+Nanocloud Community VM is setup to run under [KVM](http://www.linux-kvm.org/) virtualization with [QEMU](http://wiki.qemu.org). Please note that the platform can be ran on other virtualization technologies and any public cloud provider. Contact [Nanocloud Software](https://www.nanocloud.com/) to have more details for other technologies.
 
 Before installing it-self, Nanocloud Community will check that hardware acceleration for virtualization is present (Intel-VT or AMD-V). If not, installation will stop.
 
@@ -51,19 +51,14 @@ A minimum of **4GB** in RAM is needed to install the platform, but more is recom
 
 It is advised to have at least **8GB** of available disk space. Since the Apps virtual disk is sized to host up to 30GB of data, it is recommended to have 30GB and more.
 
-***Network***
+***Packages***
 
-To join the VMs with various protocols (http/https, rdp, ssh), IP forwarding must be activated. The latter is achieved with the following command:
-```c
-    sysctl -w net.ipv4.ip_forward=1
-```
+The following software are mandatory to install Nanocloud Community :
 
-***Administration rights***
-
-Installation requires to have the highest administration rights (*root* or a user with *sudo* rights), in particular for the network automated setup.
-
->Commands typed in the Linux host console must be launched as **root**.
-
+    - docker
+    - docker-compose
+    - packer
+    - curl or wget
 
 
 When all of these requirements are satisfied, you can safely start the installation.
@@ -79,68 +74,30 @@ Indeed, to deploy Nanocloud Community, just type the following (with root rights
     curl --progress-bar "http://community.nanocloud.com/nanocloud.sh" | sh
 ```
 
-The following messages should then appear in your console:
+At this step, Nanocloud Community will be installed through containers which are downloaded from Docker Hub.
+
+At the end of this installation, you can check which services are running with Docker:
 
 ```bash
-######################################################################## 100.0%
-2015/12/08 12:39:38 Activating *ip_forward*
-2015/12/08 12:39:38 Downloading Nanocloud binaries
-######################################################################## 100.0%
-2015/12/08 12:39:42 Checking prerequisite…
-2015/12/08 12:39:42   prerequisite OK
-2015/12/08 12:39:42 Installation will proceed…
-    To uninstall Nanocloud community, run the followind command:
-    wget https://community.nanocloud.com/nanocloud_uninstall.sh -q -O - | sh
-2015/12/08 12:39:42 Unpacking files…
-2015/12/08 12:39:43   unpacking OK
-2015/12/08 12:39:43 Starting API…
-2015/12/08 12:39:43   NOTES: To automatically launch the API, run the following command as root:
-2015/12/08 12:39:43   # update-rc.d "iaasAPI" defaults
-2015/12/08 12:39:43   API OK
-2015/12/08 12:39:43 Downloading Coreos…
-##########                                                                14.0%
+$ docker ps
+CONTAINER ID        IMAGE                                    COMMAND                  CREATED             STATUS              PORTS                                      NAMES
+bc6914137a03        nanocloud/users-module:0.2               "./bin/users"            36 minutes ago      Up 36 minutes                                                  users-module
+4d5382bf7ac7        nanocloud/history-module:0.2             "./bin/history"          36 minutes ago      Up 36 minutes                                                  history-module
+b91457a58148        nginx:1.9                                "nginx -g 'daemon off"   36 minutes ago      Up 36 minutes       0.0.0.0:80->80/tcp, 0.0.0.0:443->443/tcp   proxy
+6991e952394f        nanocloud/guacamole-client:0.2           "catalina.sh run"        36 minutes ago      Up 36 minutes       8080/tcp                                   guacamole-client
+790df133b2ef        nanocloud/apiiaas-module:0.2             "./iaasAPI"              37 minutes ago      Up 37 minutes       8082/tcp                                   apiiaas-module
+cb9fe844bef6        rabbitmq:3.5                             "/docker-entrypoint.s"   37 minutes ago      Up 37 minutes       4369/tcp, 5671-5672/tcp, 25672/tcp         rabbitmq
+bfc0418ec3b2        nanocloud/nanocloud-backend:0.2          "./nanocloud"            38 minutes ago      Up 37 minutes       8080/tcp                                   nanocloud-api
+8755f86d2b2c        glyptodon/guacd:0.9.8                    "/usr/local/sbin/guac"   38 minutes ago      Up 38 minutes       4822/tcp                                   guacamole-server
+3c4557a2de6e        nanocloud/ldap-module:0.2                "./bin/ldap"             39 minutes ago      Up 24 minutes                                                  ldap-module
+ebee30416651        postgres:9.4                             "/docker-entrypoint.s"   39 minutes ago      Up 39 minutes       5432/tcp                                   postgres
+6c55f76aa9a5        nanocloud/iaas-module:0.2                "./bin/iaas"             40 minutes ago      Up 37 minutes                                                  iaas-module
+10ebed87ffb9        nanocloud/apps-module:0.2                "./bin/apps"             40 minutes ago      Up 36 minutes                                                  apps-module
+dbfbf036e7b7        cpuguy83/docker-grand-ambassador:0.9.1   "/usr/bin/grand-ambas"   40 minutes ago      Up 40 minutes                                                  ambassador
 ```
-
-At the end of the download, the complete message looks like this:
-```bash
-######################################################################## 100.0%
-2015/12/08 12:39:38 Activating *ip_forward*
-2015/12/08 12:39:38 Downloading Nanocloud binaries
-######################################################################## 100.0%
-2015/12/08 12:39:42 Checking prerequisite…
-2015/12/08 12:39:42   prerequisite OK
-2015/12/08 12:39:42 Installation will proceed…
-    To uninstall Nanocloud community, run the followind command:
-    wget https://community.nanocloud.com/nanocloud_uninstall.sh -q -O - | sh
-2015/12/08 12:39:42 Unpacking files…
-2015/12/08 12:39:43   unpacking OK
-2015/12/08 12:39:43 Starting API…
-2015/12/08 12:39:43   NOTES: To automatically launch the API, run the following command as root:
-2015/12/08 12:39:43   # update-rc.d "iaasAPI" defaults
-2015/12/08 12:39:43   API OK
-2015/12/08 12:39:43 Downloading Coreos…
-######################################################################## 100.0%
-2015/12/08 12:42:10 Coreos download finished
-2015/12/08 12:42:10 Starting first VM…
-2015/12/08 12:42:10 Testing connectivity…
-nohup: redirecting stderr to stdout
-2015/12/08 12:42:20 Setup complete
-2015/12/08 12:42:20 You can now manage your platform on : https://localhost:8443
-2015/12/08 12:42:20 Default admin credential:
-2015/12/08 12:42:20 	Email: admin@nanocloud.com
-2015/12/08 12:42:20 	Password: admin
-2015/12/08 12:42:20 This URL will only be accessible from this host.
-
-2015/12/08 12:42:20 Use the following commands as root to start, stop or get status information
-2015/12/08 12:42:20     # /var/lib/nanocloud/scripts/start.sh
-2015/12/08 12:42:20     # /var/lib/nanocloud/scripts/stop.sh
-2015/12/08 12:42:20     # /var/lib/nanocloud/scripts/status.sh
-```
-
-At this step, Nanocloud Community is installed.
 
 ### Launch of the platform through its web interface
-As described in the previous messages, Nanocloud Community is now available at [https://localhost:8443,](https://localhost:8443,/) with credendials *admin@nanocloud.com / admin*.
+Nanocloud Community is now available at [https://localhost:443,](https://localhost:443,/) with credendials *admin@nanocloud.com / admin*.
 
 Please note that you will have to accept to navigate in *insecure* mode, since the used SSL certificates are self-signed and we use an IP and not a domain name (you can adapt this point for your needs).
 
@@ -247,7 +204,7 @@ Sign out to leave the admin portal. and login as the new created user.
 
 ### Using an application in the browser
 
-The previously created user can use the URL [https://localhost:8443](https://localhost:8443) to login in order to launch a published application.
+The previously created user can use the URL [https://localhost:443](https://localhost:443) to login in order to launch a published application.
 
 ![](wiki/img/ncomm_user04.png)
 
