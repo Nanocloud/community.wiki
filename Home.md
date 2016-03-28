@@ -101,33 +101,33 @@ Please note that you will have to accept to navigate in *insecure* mode, since t
 
 You should then have a web interface that looks like the following screenshot:
 
-![](img/community01.png)
+![](wiki/img/community01.png)
 
 and you can login with  **admin@nanocloud.com / admin** credentials:
 
-![](img/community02.png)
+![](wiki/img/community02.png)
 
 After login, the following screen appears. It shows a button which asks to install the Windows VM. Just click on it to start the download.
 
-![](img/community03.png)
+![](wiki/img/community03.png)
 
 Since this VM is based on Windows Server 2012R2, from Microsoft, you are then invited to read and sign the Microsoft EULA. You are reminded that you are using an evaluation licence of a Microsoft operating system, for a limited period of time. Feel free to contact [Nanocloud Software](https://www.nanocloud.com/) if you need to use a commercial version of Microsoft Windows Server 2012R2.
 
-![](img/community04.png)
+![](wiki/img/community04.png)
 
 The download starts after you have accepted the EULA, as shown on the following screenshot.
 
 Please note that the download of this VM may take time, depending on your Internet connection bandwidth.
 
-![](img/community05.png)
+![](wiki/img/community05.png)
 
 When the VM has been downloaded, it appears to be available. By clicking on its button, the VM starts booting.
 
-![](img/community06.png)
+![](wiki/img/community06.png)
 
 Once the VM is booted, the status is displayed as running.
 
-![](img/community07.png)
+![](wiki/img/community07.png)
 
 You are now ready to publish an application through the web interface.
 
@@ -138,76 +138,78 @@ You are now ready to publish an application through the web interface.
 
 The first step before publishing any application is to download the executable needed to install it. You can just drag&drop it in the "upload to VM" area.
 
-![](img/community08.png)
+![](wiki/img/community08.png)
 
 As an example, we can choose the [Libre Office](https://www.libreoffice.org/download/libreoffice-fresh/?type=win-x86_64&version=5.0&lang=en) installer for Windows 64bit. Once the file is locally downloaded on your host and dragged and dropped in the Nanocloud web interface, it is automatically uploaded to the Windows VM.
 
-![](img/community09.png)
+![](wiki/img/community09.png)
 
 When the installer has been entirely uploaded (100%), click on the *DESKTOP* button to open a windows in your Windows VM. This will be useful to install Libre Office.
 
-![](img/community10.png)
+![](wiki/img/community10.png)
 
  Then, click on this installer and follow the steps to have Libre Office installed.
 
-![](img/community11.png)
+![](wiki/img/community11.png)
 
 You can then follow the steps to install this software.
 
-![](img/community12.png)
+![](wiki/img/community12.png)
 
 When the installation is finished, a new icon appears in your Desktop. This link will be used later to publish the application.
 
-![](img/community13.png)
+![](wiki/img/community13.png)
 
 At this step, you can remove the installer and click on "GO BACK" in the upper bar to return in the Nanocloud Community admin portal.
 
-![](img/community13b.png)
+![](wiki/img/community13b.png)
 
 #### Publication through the browser
 Back in the web portal, go in the Applications menu and click on "Publish".
-![](img/community14.png)
+![](wiki/img/community14.png)
 
 A new tab opens in your browser to let you choose the application to publish. In the File Explorer, you can navigate in *Desktop* folder to choose the Libre Office executable.
 
-![](img/community15.png)
+![](wiki/img/community15.png)
 
 Once you've clicked on this icon, the publication starts automatically as displayed in the following screenshot.
 
-![](img/community16.png)
+![](wiki/img/community16.png)
 
-Once you application has been published, the screen becomes black. You can then close the *hapticPowershell* tab.
+A window appears to let you knwow that your application has been published. After clicking on "Ok", the screen becomes black. You can then click on "GO BACK".
+
+![](wiki/img/community16b.png)
 
 ### Editing application name
 
 Back in the admin portal, refresh (F5) your browser to see your freshly installed software. A default name has been used, which is the name of the binary. However, you can edit it to display a more detailed name. To do so, click on the *EDIT NAME* button.
 
-![](img/community17.png)
+![](wiki/img/community17.png)
 
-You can then choose any name for you application in a browser. Let's call it "Cloud Libre Office".
+You can then choose any name for you application in a browser. Let's call it "Libre Office".
 
-![](img/community18.png)
+![](wiki/img/community18.png)
 
 You have now an application available online, with a new name.
 
-![](img/community19.png)
+![](wiki/img/community19.png)
 
 
 ### User creation
 In the Users tab, click on the blue icon to create a new user.
 
-![](img/community20.png)
+![](wiki/img/community20.png)
 
 
 A new window popups in which you can enter *First Name*, *Last Name*, *Email* (which will be the login ID) and *Password* (twice).
 
-![](img/community21.png)
+![](wiki/img/community21.png)
 
-![](img/community22.png)
+![](wiki/img/community22.png)
 
 The new user appears then in the list, just after the *admin*.
 
-![](img/community23.png)
+![](wiki/img/community23.png)
 
 Sign out to leave the admin portal. and login as the new created user.
 
@@ -215,23 +217,23 @@ Sign out to leave the admin portal. and login as the new created user.
 
 The previously created user can use the URL [https://localhost](https://localhost) to login in order to launch a published application.
 
-![](img/community24.png)
+![](wiki/img/community24.png)
 
 This application will appear with the name previously edited. Just click on it to launch the application.
 
-![](img/community25.png)
+![](wiki/img/community25.png)
 
-A login connection opens then in a new tab of your browser and then your application in the browser.
+A login connection opens then in the tab of your browser and then your application in the browser.
 
-![](img/community26.png)
+![](wiki/img/community26.png)
 
 which can be displayed in full screen inside your browser.
 
-![](img/community27.png)
+![](wiki/img/community27.png)
 
 You can then start to use your first application in your browser.
 
-![](img/community28.png)
+![](wiki/img/community28.png)
 
 And that's it :)
 
