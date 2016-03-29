@@ -4,7 +4,7 @@
 
 Nanocloud Community is a comprehensive platform to turn any application into a cloud solution.
 
-Current version: **0.5.0**
+Current version: **0.5.1**
 
 ## Introduction
 
